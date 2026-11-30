@@ -68,7 +68,7 @@ npm run build
 이 저장소의 실습 결과는 처음에 한 번에 커밋했습니다(커밋 메시지 "프로젝트 생성"). 그래서 아래 2~8단계의 결과는 모두 그 커밋 안에 들어 있습니다.
 직접 따라 할 때는 **빈 폴더를 새로 만들어** 아래 순서대로 진행하고, 단계가 끝날 때마다 이 저장소의 파일과 비교해 보세요.
 
-커밋 기록 (`git log --oneline`, 오래된 것부터):
+커밋 기록 (아래 표는 오래된 것부터 적었습니다. `git log --oneline`으로 보면 반대로 가장 최근 커밋이 맨 위에 나옵니다):
 
 | 커밋 메시지 | 내용 |
 |---|---|
@@ -77,6 +77,7 @@ npm run build
 | 실수로 만든 빈 파일 iot-hw1 삭제 | 위 빈 파일 삭제 |
 | .gitignore에 Mac·편집기·비밀값 파일 제외 항목 추가 | .DS_Store, .vscode/, .env 등 제외 항목 추가 |
 | 12장 실습 설명 README 추가 | 이 README |
+| README 설명 바로잡기와 dist 파일 열기 안내 추가 | 커밋 표 순서 설명, npm ls 출력 예시 수정, dist/index.html을 파일로 열 때 주의점 추가 (실습 코드는 그대로) |
 
 ### 1단계. NVM 설치와 Node.js 설치 (컴퓨터 설정, 커밋 없음)
 
@@ -295,6 +296,8 @@ build된 `dist/index.html`은 압축되어 한 줄로 바뀌고, main.js 대신 
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Document</title><script src="/main.b4c24fab.js"></script></head><body> </body></html>
 ```
 
+`<script src="/main.b4c24fab.js">`처럼 경로가 `/`로 시작하므로, `dist/index.html`을 Finder에서 더블클릭해 파일로 열면 js 파일을 찾지 못해 콘솔에 Hello world가 나오지 않습니다. 브라우저 콘솔 확인은 `npm run dev`로 띄운 `http://localhost:1234`에서 합니다.
+
 참고로 build된 js 파일을 Node.js로 직접 실행해도 브라우저 콘솔과 같은 결과가 나옵니다(파일 이름은 build 결과에 나온 이름을 씁니다).
 
 ```bash
@@ -313,9 +316,11 @@ $ npm info lodash dist-tags
 { latest: '4.18.1' }
 
 $ npm ls lodash --depth=0
-iot-practice@1.0.0
-`-- lodash@4.18.1
+iot-practice@1.0.0 /Users/(내 계정)/…/nodes
+└── lodash@4.18.1
 ```
+
+`npm ls` 첫 줄의 프로젝트 이름 뒤에는 내 컴퓨터의 프로젝트 폴더 경로가 나옵니다.
 
 이 저장소를 새 폴더에 clone한 뒤 `npm ci` → `npm run build`를 해서 똑같이 build 되는 것도 확인했습니다.
 
